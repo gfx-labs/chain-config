@@ -10,7 +10,7 @@ export const zerog = makeConfig({
 	transactionType: "eip1559",
 	sortIndex: 48,
 	logoUrl: "https://cms.oku.trade/cdn/public/chains/zerog-logo.svg",
-	deprecated: false,
+	deprecated: true,
 
 	estimatedSwapGas: 300_000,
 	estimatedBridgeGas: 200_000,
