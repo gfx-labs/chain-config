@@ -12,6 +12,7 @@ import {
 	MAINNET_CHAINS,
 	TESTNET_CHAINS,
 	NON_EVM_CHAIN_ID,
+	type OpStandardBridge,
 	networkByAny,
 	networkByCAIP2,
 	networkById,
@@ -79,6 +80,14 @@ describe("network invariants", () => {
 		expect(missing).toEqual([]);
 	});
 
+	it("lists no OP Stack bridge on Mantle or deprecated chains", () => {
+		const bad = ALL_NETWORKS.filter(
+			(c) =>
+				c.bridges.opStandard && (c.deprecated || c.internalName === "mantle"),
+		).map(name);
+		expect(bad).toEqual([]);
+	});
+
 	it("uses only valid, EIP-55 checksummed addresses", () => {
 		const bad: string[] = [];
 		const walk = (v: unknown, path: string) => {
@@ -126,6 +135,23 @@ describe.each(ALL_NETWORKS.map((c) => [c.internalName, c] as const))(
 );
 
 describe("types", () => {
+	it("OpStandardBridge takes exactly one proposal contract", () => {
+		const base = {
+			portal: "0x",
+			l1StandardBridge: "0x",
+			l1CrossDomainMessenger: "0x",
+		} as const;
+		const both = {
+			...base,
+			variant: "faultProof",
+			disputeGameFactory: "0x",
+			l2OutputOracle: "0x",
+		} as const;
+		const neither = { ...base, variant: "legacyOracle" } as const;
+		expectTypeOf(both).not.toExtend<OpStandardBridge>();
+		expectTypeOf(neither).not.toExtend<OpStandardBridge>();
+	});
+
 	it("InternalName is a literal union", () => {
 		expectTypeOf<"ethereum">().toExtend<InternalName>();
 		expectTypeOf<"bitcoin">().toExtend<InternalName>();

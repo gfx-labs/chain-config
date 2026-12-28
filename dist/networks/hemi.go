@@ -76,6 +76,14 @@ var Hemi Network = Network{
 		Icecreamswap: []common.Address{common.HexToAddress("0xC87De04e2EC1F4282dFF2933A2D58199f688fC3d")},
 		Uniswap:      []common.Address{common.HexToAddress("0x533c7A53389e0538AB6aE1D7798D6C1213eAc28B"), common.HexToAddress("0x864DDc9B50B9A0dF676d826c9B9EDe9F8913a160")},
 	},
+	Bridges: Bridges{
+		OpStandard: &OpStandardBridge{
+			Portal:                 common.HexToAddress("0x39a0005415256B9863aFE2d55Edcf75ECc3A4D7e"),
+			L1StandardBridge:       common.HexToAddress("0x5eaa10F99e7e6D177eF9F74E519E319aa49f191e"),
+			L1CrossDomainMessenger: common.HexToAddress("0xF005dFb08377faD44588Af68d0884D272A6fb050"),
+			Proposals:              OpStandardLegacyOracle{L2OutputOracle: common.HexToAddress("0x6daF3a3497D8abdFE12915aDD9829f83A79C0d51")},
+		},
+	},
 	Token: TokenMetadata{
 		WethAddress: common.HexToAddress("0x4200000000000000000000000000000000000006"),
 		WbtcAddress: common.HexToAddress("0x03C7054BCB39f7b2e5B2c7AcB37583e32D70Cfa3"),

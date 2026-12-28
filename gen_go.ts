@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 import { format } from "@wasm-fmt/gofmt";
 import ejs from "ejs";
@@ -83,6 +83,10 @@ const getPropType = (x: morph.PropertySignature): string => {
 	}
 	if (nodeType === "Hash") {
 		return "common.Hash";
+	}
+	if (nodeType === "OpStandardBridge") {
+		// A union has no generic Go rendering, see templates/opstandard.go.txt.
+		return "*OpStandardBridge";
 	}
 	if (nodeType === "float64") {
 		return "float64";
@@ -220,6 +224,12 @@ const output = ejs.render(networksString.toString(), {
 
 const main = async () => {
 	writeFileSync(`${rootDir}/network.go`, formatFunc(output));
+	writeFileSync(
+		`${rootDir}/opstandard.go`,
+		formatFunc(
+			readFileSync(`${__dirname}/templates/opstandard.go.txt`, "utf8"),
+		),
+	);
 	for (const chain of ALL_NETWORKS) {
 		const chainName = clean(chain.internalName);
 		const chainOutput = ejs.render(networkString.toString(), {

@@ -82,6 +82,14 @@ var Bob Network = Network{
 		Icecreamswap: []common.Address{common.HexToAddress("0xC87De04e2EC1F4282dFF2933A2D58199f688fC3d")},
 		Uniswap:      []common.Address{common.HexToAddress("0x346239972d1fa486FC4a521031BC81bFB7D6e8a4"), common.HexToAddress("0x807F4E281B7A3B324825C64ca53c69F0b418dE40")},
 	},
+	Bridges: Bridges{
+		OpStandard: &OpStandardBridge{
+			Portal:                 common.HexToAddress("0x8AdeE124447435fE03e3CD24dF3f4cAE32E65a3E"),
+			L1StandardBridge:       common.HexToAddress("0x3F6cE1b36e5120BBc59D0cFe8A5aC8b6464ac1f7"),
+			L1CrossDomainMessenger: common.HexToAddress("0xE3d981643b806FB8030CDB677D6E60892E547EdA"),
+			Proposals:              OpStandardFaultProof{DisputeGameFactory: common.HexToAddress("0x96123dbFC3253185B594c6a7472EE5A21E9B1079")},
+		},
+	},
 	Token: TokenMetadata{
 		WethAddress: common.HexToAddress("0x4200000000000000000000000000000000000006"),
 		WbtcAddress: common.HexToAddress("0x03c7054bcb39f7b2e5b2c7acb37583e32d70cfa3"),

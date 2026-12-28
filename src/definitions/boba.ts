@@ -36,7 +36,15 @@ export const boba = makeConfig({
 			"0x759E8B0cb9d65291e258aE3e043258ae1dD0df16",
 		],
 	},
-	bridges: {},
+	bridges: {
+		opStandard: {
+			variant: "faultProof",
+			portal: "0x7B02D13904D8e6E0f0Efaf756aB14Cb0FF21eE7e",
+			l1StandardBridge: "0xdc1664458d2f0B6090bEa60A8793A4E66c2F1c00",
+			l1CrossDomainMessenger: "0x6D4528d192dB72E282265D6092F4B872f9Dff69e",
+			disputeGameFactory: "0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852",
+		},
+	},
 	oracles: {
 		coingecko: {
 			slug: "boba",

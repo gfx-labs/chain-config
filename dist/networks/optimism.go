@@ -126,6 +126,14 @@ var Optimism Network = Network{
 		Unizen:       []common.Address{common.HexToAddress("0xad1d43efcf92133a9a0f33e5936f5ca10f2b012e"), common.HexToAddress("0xef58b643240178c2bc37681f8d4e50d7ec37ee22")},
 		Zeroex:       []common.Address{common.HexToAddress("0x0000000000001fF3684f28c67538d4D072C22734"), common.HexToAddress("0x8CF38ec1BB723e6B948442Dc604b35a54D3Dc893"), common.HexToAddress("0x98c43b751ff87b4dd0bc3b7aabef66c230c08445"), common.HexToAddress("0xdef1abe32c034e558cdd535791643c58a13acc10")},
 	},
+	Bridges: Bridges{
+		OpStandard: &OpStandardBridge{
+			Portal:                 common.HexToAddress("0xbEb5Fc579115071764c7423A4f12eDde41f106Ed"),
+			L1StandardBridge:       common.HexToAddress("0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1"),
+			L1CrossDomainMessenger: common.HexToAddress("0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1"),
+			Proposals:              OpStandardFaultProof{DisputeGameFactory: common.HexToAddress("0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536")},
+		},
+	},
 	Token: TokenMetadata{
 		UsdcAddress: common.HexToAddress("0x0b2c639c533813f4aa9d7837caf62653d097ff85"),
 		WethAddress: common.HexToAddress("0x4200000000000000000000000000000000000006"),

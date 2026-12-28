@@ -85,6 +85,13 @@ export const optimism = makeConfig({
 		],
 	},
 	bridges: {
+		opStandard: {
+			variant: "faultProof",
+			portal: "0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+			l1StandardBridge: "0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1",
+			l1CrossDomainMessenger: "0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+			disputeGameFactory: "0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
+		},
 		cctp: {
 			domain: 2,
 			messageTransmitterV2: "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",

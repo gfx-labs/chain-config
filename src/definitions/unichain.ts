@@ -69,6 +69,13 @@ export const unichain = makeConfig({
 		],
 	},
 	bridges: {
+		opStandard: {
+			variant: "faultProof",
+			portal: "0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2",
+			l1StandardBridge: "0x81014F44b0a345033bB2b3B21C7a1A308B35fEeA",
+			l1CrossDomainMessenger: "0x9A3D64E386C18Cb1d6d5179a9596A4B5736e98A6",
+			disputeGameFactory: "0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
+		},
 		cctp: {
 			domain: 10,
 			messageTransmitterV2: "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",

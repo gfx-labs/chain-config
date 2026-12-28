@@ -915,6 +915,7 @@ func (n *Network) MarketsForRouter(addr common.Address) []string {
 }
 
 type Bridges struct {
+	OpStandard  *OpStandardBridge
 	Cctp        map[string]interface{}
 	Deswap      map[string]interface{}
 	Bungee      bool

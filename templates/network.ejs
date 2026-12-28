@@ -15,6 +15,7 @@ import (
     var launchpad = chain.launchpad;
     var euler = chain.euler;
     var marketRouters = chain.marketRouters || {};
+    var opStandard = chain.bridges.opStandard;
 %>
 
 var <%- helpers.snakeToCamel(chainName) %> Network = Network{
@@ -104,7 +105,16 @@ var <%- helpers.snakeToCamel(chainName) %> Network = Network{
 <% } %>  MarketRouters:   MarketRouters{ <% for(const prop of Object.entries(marketRouters)) {%>
     <%- h.snakeToCamel(prop[0]) %>: []common.Address{<%- prop[1].map(h.toAddr).join(",") %>}, <% } %>
   },
-<% if (chain.cowswap) { %>  Cowswap: CowSwapMetadata{
+<% if (opStandard) { %>  Bridges: Bridges{
+    OpStandard: &OpStandardBridge{
+      Portal: <%- h.toAddr(opStandard.portal) %>,
+      L1StandardBridge: <%- h.toAddr(opStandard.l1StandardBridge) %>,
+      L1CrossDomainMessenger: <%- h.toAddr(opStandard.l1CrossDomainMessenger) %>,
+<% if (opStandard.variant === "faultProof") { %>      Proposals: OpStandardFaultProof{DisputeGameFactory: <%- h.toAddr(opStandard.disputeGameFactory) %>},
+<% } else { %>      Proposals: OpStandardLegacyOracle{L2OutputOracle: <%- h.toAddr(opStandard.l2OutputOracle) %>},
+<% } %>    },
+  },
+<% } %><% if (chain.cowswap) { %>  Cowswap: CowSwapMetadata{
     Settlement: <%- h.toAddr(chain.cowswap.settlement) %>,
     VaultRelayer: <%- h.toAddr(chain.cowswap.vaultRelayer) %>,
   },

@@ -4,6 +4,14 @@
 
 `go get github.com/gfx-labs/chain-config/dist/networks`
 
+## OP Stack bridges
+
+`chain.bridges.opStandard` holds the Ethereum side of a chain's canonical OP
+Stack bridge: `portal`, `l1StandardBridge`, `l1CrossDomainMessenger` and, by
+`variant`, either `disputeGameFactory` (`faultProof`) or `l2OutputOracle`
+(`legacyOracle`). Go consumers use `Network.Bridges.OpStandard`, which is nil
+when the chain has no entry, and type switch on its `Proposals` field.
+
 ## CoW Protocol deployments
 
 `chain.markets.cowswap` and `chain.externalId.cowswap` remain API slug strings.
