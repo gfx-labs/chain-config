@@ -111,8 +111,8 @@ var <%- helpers.snakeToCamel(chainName) %> Network = Network{
       L1StandardBridge: <%- h.toAddr(opStandard.l1StandardBridge) %>,
       L1CrossDomainMessenger: <%- h.toAddr(opStandard.l1CrossDomainMessenger) %>,
 <% if (opStandard.variant === "faultProof") { %>      Proposals: OpStandardFaultProof{DisputeGameFactory: <%- h.toAddr(opStandard.disputeGameFactory) %>},
-<% } else { %>      Proposals: OpStandardLegacyOracle{L2OutputOracle: <%- h.toAddr(opStandard.l2OutputOracle) %>},
-<% } %>    },
+<% } else if (opStandard.variant === "legacyOracle") { %>      Proposals: OpStandardLegacyOracle{L2OutputOracle: <%- h.toAddr(opStandard.l2OutputOracle) %>},
+<% } else { throw new Error(`unknown opStandard variant on ${chainName}: ${opStandard.variant}`); } %>    },
   },
 <% } %><% if (chain.cowswap) { %>  Cowswap: CowSwapMetadata{
     Settlement: <%- h.toAddr(chain.cowswap.settlement) %>,

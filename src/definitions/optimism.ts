@@ -2,6 +2,10 @@ import { optimism as chain } from "viem/chains";
 
 import { makeConfig } from "../util";
 
+// viem's `contracts.disputeGameFactory` for this chain is obsolete, and its
+// withdrawal helpers read that field, so it is overridden with this address.
+const disputeGameFactory = "0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536";
+
 export const optimism = makeConfig({
 	...chain,
 	name: "Optimism",
@@ -90,7 +94,7 @@ export const optimism = makeConfig({
 			portal: "0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
 			l1StandardBridge: "0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1",
 			l1CrossDomainMessenger: "0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
-			disputeGameFactory: "0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
+			disputeGameFactory,
 		},
 		cctp: {
 			domain: 2,
@@ -377,6 +381,7 @@ export const optimism = makeConfig({
 	nativeLogoUrl: "https://cms.oku.trade/cdn/public/natives/eth.png",
 	contracts: {
 		...chain.contracts,
+		disputeGameFactory: { [chain.sourceId]: { address: disputeGameFactory } },
 		limitOrder: {
 			address: "0x54dF9e11c7933a9cA3BD1E540B63dA15edAe40bf",
 		},

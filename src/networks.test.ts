@@ -88,6 +88,23 @@ describe("network invariants", () => {
 		expect(bad).toEqual([]);
 	});
 
+	it("agrees on the dispute game factory in contracts and opStandard", () => {
+		const bad = ALL_NETWORKS.filter((c) => {
+			const { opStandard } = c.bridges;
+			const inherited: Record<number, { address: string }> =
+				(c.contracts && "disputeGameFactory" in c.contracts
+					? c.contracts.disputeGameFactory
+					: undefined) ?? {};
+			return (
+				opStandard &&
+				Object.values(inherited).some(
+					(f) => f.address !== opStandard.disputeGameFactory,
+				)
+			);
+		}).map(name);
+		expect(bad).toEqual([]);
+	});
+
 	it("uses only valid, EIP-55 checksummed addresses", () => {
 		const bad: string[] = [];
 		const walk = (v: unknown, path: string) => {

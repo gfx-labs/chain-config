@@ -2,6 +2,10 @@ import { unichain as chain } from "viem/chains";
 
 import { makeConfig } from "../util";
 
+// viem's `contracts.disputeGameFactory` for this chain is obsolete, and its
+// withdrawal helpers read that field, so it is overridden with this address.
+const disputeGameFactory = "0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536";
+
 export const unichain = makeConfig({
 	...chain,
 	name: "Unichain",
@@ -74,7 +78,7 @@ export const unichain = makeConfig({
 			portal: "0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2",
 			l1StandardBridge: "0x81014F44b0a345033bB2b3B21C7a1A308B35fEeA",
 			l1CrossDomainMessenger: "0x9A3D64E386C18Cb1d6d5179a9596A4B5736e98A6",
-			disputeGameFactory: "0xEAB7DE19B50083C1a7b95e01fF19Ace614C83536",
+			disputeGameFactory,
 		},
 		cctp: {
 			domain: 10,
@@ -183,6 +187,7 @@ export const unichain = makeConfig({
 	nativeLogoUrl: "https://cms.oku.trade/cdn/public/natives/eth.png",
 	contracts: {
 		...chain.contracts,
+		disputeGameFactory: { [chain.sourceId]: { address: disputeGameFactory } },
 		limitOrder: {
 			address: "0xcb2436774C3e191c85056d248EF4260ce5f27A9D",
 		},
