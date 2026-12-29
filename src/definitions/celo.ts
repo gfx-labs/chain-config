@@ -35,6 +35,13 @@ export const celo = makeConfig({
 		],
 	},
 	bridges: {
+		opStandard: {
+			variant: "faultProof",
+			portal: "0xc5c5D157928BDBD2ACf6d0777626b6C75a9EAEDC",
+			l1StandardBridge: "0x9C4955b92F34148dbcfDCD82e9c9eCe5CF2badfe",
+			l1CrossDomainMessenger: "0x1AC1181fc4e4F877963680587AEAa2C90D7EbB95",
+			disputeGameFactory: "0xFbAC162162f4009Bb007C6DeBC36B1dAC10aF683",
+		},
 		chainlink: {
 			atlasNetworkName: "celo-mainnet",
 			routerAddress: "0xfB48f15480926A4ADf9116Dca468bDd2EE6C5F62",

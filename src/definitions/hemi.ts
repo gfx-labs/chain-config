@@ -31,6 +31,13 @@ export const hemi = makeConfig({
 		],
 	},
 	bridges: {
+		opStandard: {
+			variant: "legacyOracle",
+			portal: "0x39a0005415256B9863aFE2d55Edcf75ECc3A4D7e",
+			l1StandardBridge: "0x5eaa10F99e7e6D177eF9F74E519E319aa49f191e",
+			l1CrossDomainMessenger: "0xF005dFb08377faD44588Af68d0884D272A6fb050",
+			l2OutputOracle: "0x6daF3a3497D8abdFE12915aDD9829f83A79C0d51",
+		},
 		chainlink: {
 			atlasNetworkName: "hemi-mainnet",
 			routerAddress: "0x5e48912cFDd14417D6856872341f894AE0EF07DD",

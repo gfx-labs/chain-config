@@ -90,6 +90,14 @@ var Worldchain Network = Network{
 		Uniswap:      []common.Address{common.HexToAddress("0x091AD9e2e6e5eD44c1c66dB50e49A601F9f36cF6"), common.HexToAddress("0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"), common.HexToAddress("0x8B844f885672f333Bc0042cB669255f93a4C1E6b")},
 		Zeroex:       []common.Address{common.HexToAddress("0x0000000000001fF3684f28c67538d4D072C22734"), common.HexToAddress("0x1072a0A713A23a2Da9BAB99E9CD68187970E89a4")},
 	},
+	Bridges: Bridges{
+		OpStandard: &OpStandardBridge{
+			Portal:                 common.HexToAddress("0xd5ec14a83B7d95BE1E2Ac12523e2dEE12Cbeea6C"),
+			L1StandardBridge:       common.HexToAddress("0x470458C91978D2d929704489Ad730DC3E3001113"),
+			L1CrossDomainMessenger: common.HexToAddress("0xf931a81D18B1766d15695ffc7c1920a62b7e710a"),
+			Proposals:              OpStandardFaultProof{DisputeGameFactory: common.HexToAddress("0x069c4c579671f8c120b1327a73217D01Ea2EC5ea")},
+		},
+	},
 	Token: TokenMetadata{
 		WethAddress: common.HexToAddress("0x4200000000000000000000000000000000000006"),
 		UsdcAddress: common.HexToAddress("0x79a02482a880bce3f13e09da970dc34db4cd24d1"),

@@ -37,6 +37,13 @@ export const bob = makeConfig({
 		],
 	},
 	bridges: {
+		opStandard: {
+			variant: "faultProof",
+			portal: "0x8AdeE124447435fE03e3CD24dF3f4cAE32E65a3E",
+			l1StandardBridge: "0x3F6cE1b36e5120BBc59D0cFe8A5aC8b6464ac1f7",
+			l1CrossDomainMessenger: "0xE3d981643b806FB8030CDB677D6E60892E547EdA",
+			disputeGameFactory: "0x96123dbFC3253185B594c6a7472EE5A21E9B1079",
+		},
 		chainlink: {
 			atlasNetworkName: "bitcoin-mainnet-bob",
 			routerAddress: "0x827716e74F769AB7b6bb374A29235d9c2156932C",

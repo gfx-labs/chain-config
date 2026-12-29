@@ -178,7 +178,33 @@ export interface MarketRouters {
 	zeroex?: ReadonlyArray<Address>;
 }
 
+/**
+ * A chain's canonical OP Stack bridge. The addresses are the contracts on
+ * Ethereum. The L2 side uses the standard predeploys.
+ *
+ * `variant` says where the L2 state proposals that withdrawals are proven
+ * against are published: a dispute game factory on fault-proof chains, or an
+ * `L2OutputOracle` on legacy chains.
+ */
+export type OpStandardBridge = {
+	portal: Address;
+	l1StandardBridge: Address;
+	l1CrossDomainMessenger: Address;
+} & (
+	| {
+			variant: "faultProof";
+			disputeGameFactory: Address;
+			l2OutputOracle?: never;
+	  }
+	| {
+			variant: "legacyOracle";
+			l2OutputOracle: Address;
+			disputeGameFactory?: never;
+	  }
+);
+
 export interface Bridges {
+	opStandard?: OpStandardBridge;
 	cctp?: {
 		domain: number;
 		messageTransmitterV2: Address;

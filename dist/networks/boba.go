@@ -87,6 +87,14 @@ var Boba Network = Network{
 		Rango:        []common.Address{common.HexToAddress("0xd9BdD77E9017C4727D3CdB87D91b7a0Fc7d63da4")},
 		Uniswap:      []common.Address{common.HexToAddress("0x4BA622997559F9b5Ac68751D7Fc3dEecc23a0e88"), common.HexToAddress("0x759E8B0cb9d65291e258aE3e043258ae1dD0df16")},
 	},
+	Bridges: Bridges{
+		OpStandard: &OpStandardBridge{
+			Portal:                 common.HexToAddress("0x7B02D13904D8e6E0f0Efaf756aB14Cb0FF21eE7e"),
+			L1StandardBridge:       common.HexToAddress("0xdc1664458d2f0B6090bEa60A8793A4E66c2F1c00"),
+			L1CrossDomainMessenger: common.HexToAddress("0x6D4528d192dB72E282265D6092F4B872f9Dff69e"),
+			Proposals:              OpStandardFaultProof{DisputeGameFactory: common.HexToAddress("0xF45a5f1e36fCeA3Cc830A98c6c3C5ceA7d6af852")},
+		},
+	},
 	Token: TokenMetadata{
 		WethAddress: common.HexToAddress("0xdeaddeaddeaddeaddeaddeaddeaddeaddead0000"),
 		UsdcAddress: common.HexToAddress("0x66a2A913e447d6b4BF33EFbec43aAeF87890FBbc"),

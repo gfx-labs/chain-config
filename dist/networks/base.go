@@ -108,6 +108,14 @@ var Base Network = Network{
 		Unizen:        []common.Address{common.HexToAddress("0xef58b643240178c2bc37681f8d4e50d7ec37ee22")},
 		Zeroex:        []common.Address{common.HexToAddress("0x0000000000001fF3684f28c67538d4D072C22734"), common.HexToAddress("0x7747F8D2a76BD6345Cc29622a946A929647F2359")},
 	},
+	Bridges: Bridges{
+		OpStandard: &OpStandardBridge{
+			Portal:                 common.HexToAddress("0x49048044D57e1C92A77f79988d21Fa8fAF74E97e"),
+			L1StandardBridge:       common.HexToAddress("0x3154Cf16ccdb4C6d922629664174b904d80F2C35"),
+			L1CrossDomainMessenger: common.HexToAddress("0x866E82a600A1414e583f7F13623F1aC5d58b0Afa"),
+			Proposals:              OpStandardFaultProof{DisputeGameFactory: common.HexToAddress("0x43edB88C4B80fDD2AdFF2412A7BebF9dF42cB40e")},
+		},
+	},
 	Cowswap: CowSwapMetadata{
 		Settlement:   common.HexToAddress("0x9008D19f58AAbD9eD0D60971565AA8510560ab41"),
 		VaultRelayer: common.HexToAddress("0xC92E8bdf79f0507f65a392b0ab4667716BFE0110"),

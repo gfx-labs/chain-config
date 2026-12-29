@@ -95,6 +95,13 @@ export const base = makeConfig({
 		],
 	},
 	bridges: {
+		opStandard: {
+			variant: "faultProof",
+			portal: "0x49048044D57e1C92A77f79988d21Fa8fAF74E97e",
+			l1StandardBridge: "0x3154Cf16ccdb4C6d922629664174b904d80F2C35",
+			l1CrossDomainMessenger: "0x866E82a600A1414e583f7F13623F1aC5d58b0Afa",
+			disputeGameFactory: "0x43edB88C4B80fDD2AdFF2412A7BebF9dF42cB40e",
+		},
 		cctp: {
 			domain: 6,
 			messageTransmitterV2: "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",

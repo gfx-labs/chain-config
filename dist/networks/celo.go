@@ -76,6 +76,14 @@ var Celo Network = Network{
 		Rango:        []common.Address{common.HexToAddress("0x69460570c93f9DE5E2edbC3052bf10125f0Ca22d")},
 		Uniswap:      []common.Address{common.HexToAddress("0x5615CDAb10dc425a742d643d949a7F474C01abc4"), common.HexToAddress("0x8B844f885672f333Bc0042cB669255f93a4C1E6b")},
 	},
+	Bridges: Bridges{
+		OpStandard: &OpStandardBridge{
+			Portal:                 common.HexToAddress("0xc5c5D157928BDBD2ACf6d0777626b6C75a9EAEDC"),
+			L1StandardBridge:       common.HexToAddress("0x9C4955b92F34148dbcfDCD82e9c9eCe5CF2badfe"),
+			L1CrossDomainMessenger: common.HexToAddress("0x1AC1181fc4e4F877963680587AEAa2C90D7EbB95"),
+			Proposals:              OpStandardFaultProof{DisputeGameFactory: common.HexToAddress("0xFbAC162162f4009Bb007C6DeBC36B1dAC10aF683")},
+		},
+	},
 	Token: TokenMetadata{
 		WbtcAddress:   common.HexToAddress("0xbaab46e28388d2779e6e31fd00cf0e5ad95e327b"),
 		NativeAddress: common.HexToAddress("0x471EcE3750Da237f93B8E339c536989b8978a438"),

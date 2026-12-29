@@ -41,6 +41,13 @@ export const worldchain = makeConfig({
 		],
 	},
 	bridges: {
+		opStandard: {
+			variant: "faultProof",
+			portal: "0xd5ec14a83B7d95BE1E2Ac12523e2dEE12Cbeea6C",
+			l1StandardBridge: "0x470458C91978D2d929704489Ad730DC3E3001113",
+			l1CrossDomainMessenger: "0xf931a81D18B1766d15695ffc7c1920a62b7e710a",
+			disputeGameFactory: "0x069c4c579671f8c120b1327a73217D01Ea2EC5ea",
+		},
 		cctp: {
 			domain: 14,
 			messageTransmitterV2: "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
