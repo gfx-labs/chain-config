@@ -152,7 +152,7 @@ export const sei = makeConfig({
 			nativeWrappedName: "SEI",
 		},
 	},
-	defaultPool: "0x0A6358F069268c7dc4918D5B12c69a782b957Ead",
+	defaultPool: "0x5cFA8dB453C9904511C4eA9eb0bfc903E36b9F5F",
 	defaultToken0: "0xe15fC38F6D8c56aF07bbCBe3BAf5708A2Bf42392",
 	defaultToken1: "0xE30feDd158A2e3b13e9badaeABaFc5516e95e8C7",
 	tokenList: [
@@ -168,13 +168,8 @@ export const sei = makeConfig({
 		"0x9151434b16b9763660705744891fa906f660ecc5",
 	],
 	watchlist: [
+		"0x5cFA8dB453C9904511C4eA9eb0bfc903E36b9F5F",
 		"0x0A6358F069268c7dc4918D5B12c69a782b957Ead",
-		"0x8a1a9efb7f7f74ace10a31f2f5f9f7e804f957b1",
-		"0x41eea09c971294fcde3b6e553902b04a47be7442",
-		"0x5cfa8db453c9904511c4ea9eb0bfc903e36b9f5f",
-		"0xa3a573c8d14c93fca8fdecb7db168619563d9b00",
-		"0x48ddb6384ec5d835bdb0faf7e3abc01d7a1493cd",
-		"0xc53b65811e3d33ada5a90d476dcf2063b53bcfb3",
 	],
 	v4Watchlist: [],
 	internalName: "sei",
