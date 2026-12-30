@@ -26,7 +26,7 @@ var Gnosis Network = Network{
 			ApiUrl: "https://api.gnosisscan.io/api",
 		},
 	},
-	DefaultPool:     common.HexToAddress("0x4A562E482e9e6b140b322CA50Cc4D8535Cdf85c9"),
+	DefaultPool:     common.HexToAddress("0x672099254bBBC741893BEE2d556ED75bA8b71a37"),
 	InternalName:    "gnosis",
 	TransactionType: "eip1559",
 	InitCodeHash:    common.HexToHash("0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54"),
@@ -43,7 +43,7 @@ var Gnosis Network = Network{
 	//TODO: TokenList:        []any{},
 	Stables:          []common.Address{common.HexToAddress("0x4ecaba5870353805a9f068101a40e0f32ed605c6"), common.HexToAddress("0x2a22f9c3b484c3629090feed35f17ff8f88f76f0"), common.HexToAddress("0xddafbb505ad214d7b80b1f830fccc89b60fb7a83"), common.HexToAddress("0xe91d153e0b41518a2ce8dd3d7944fa863463a97d")},
 	StablecoinMap:    map[common.Address]struct{}{common.HexToAddress("0x4ecaba5870353805a9f068101a40e0f32ed605c6"): {}, common.HexToAddress("0x2a22f9c3b484c3629090feed35f17ff8f88f76f0"): {}, common.HexToAddress("0xddafbb505ad214d7b80b1f830fccc89b60fb7a83"): {}, common.HexToAddress("0xe91d153e0b41518a2ce8dd3d7944fa863463a97d"): {}},
-	Watchlist:        []common.Address{common.HexToAddress("0x909e36aB6eA5DB6Fd71876Fe319328BAe4DfeA29"), common.HexToAddress("0x4A562E482e9e6b140b322CA50Cc4D8535Cdf85c9"), common.HexToAddress("0x8Fb50102bC76798C13a68de3bd5F1974feDF48CD"), common.HexToAddress("0xa180bEDd56438C596C9ACed94D03A3001C5BB83C"), common.HexToAddress("0xE9E1793954f32D880Ec0B2186E96d88e2b870e40"), common.HexToAddress("0xbb98d4e20b054ede4c4143ecee59368f88ecbbe4")},
+	Watchlist:        []common.Address{common.HexToAddress("0x672099254bBBC741893BEE2d556ED75bA8b71a37"), common.HexToAddress("0x38954FaB337E695737A305331D81494beD5F87eA"), common.HexToAddress("0xf5E40cC12f69121B0329c256A99F4ab3ebDfAA2E"), common.HexToAddress("0x2dbe16db99d55479D050544fC1dBD990B54DC0Bd"), common.HexToAddress("0xC08C96D0be780cB29E17fFD2534eAB9d2DCe1661"), common.HexToAddress("0xc87442b49d6B18facFb8C95483FbeA67c1bb96cE")},
 	V4Watchlist:      []common.Hash{},
 	BlockTimeSeconds: 5,
 	Oku: OkuMetadata{
